@@ -18,6 +18,7 @@ COPY requirements.txt .
 RUN pip install --upgrade "pip<24" && pip install -r requirements.txt
 
 COPY . .
+RUN python manage.py collectstatic --noinput
 
 EXPOSE 10000
 
